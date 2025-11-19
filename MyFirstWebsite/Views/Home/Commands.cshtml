@@ -1,0 +1,307 @@
+﻿    <!-- Словарь терминов -->
+@{
+    ViewData["Title"] = "Команды и чат";
+}
+
+<div class="content-header">
+    <h1>⌨️ Команды и чат</h1>
+    <p class="lead">Основные команды сервера и правила общения</p>
+</div>
+
+<div class="content-body">
+    <!-- Основные команды -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">🔧 Основные команды</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Команда</th>
+                            <th>Описание</th>
+                            <th>Доступ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/spawn</code></td>
+                            <td>Телепортация на спавн</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/home set [название]</code></td>
+                            <td>Установить точку дома</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/home [название]</code></td>
+                            <td>Телепортироваться к дому</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/tpa [ник]</code></td>
+                            <td>Запрос на телепорт к игроку</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/tpaaccept</code></td>
+                            <td>Принять запрос на телепорт</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/w [ник] [сообщение]</code></td>
+                            <td>Личное сообщение игроку</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/r [сообщение]</code></td>
+                            <td>Ответить на последнее личное сообщение</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/region claim</code></td>
+                            <td>Создать защищенный регион</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/market sell [цена]</code></td>
+                            <td>Выставить предмет на рынок</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/balance</code></td>
+                            <td>Проверить баланс</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/pay [ник] [сумма]</code></td>
+                            <td>Перевести деньги игроку</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/afk</code></td>
+                            <td>Войти в режим AFK</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/help</code></td>
+                            <td>Помощь по командам</td>
+                            <td><span class="badge bg-success">Все игроки</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Команды для привилегий -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">⭐ Команды для донатеров</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Команда</th>
+                            <th>Описание</th>
+                            <th>Привилегия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/fly</code></td>
+                            <td>Включить/выключить полет</td>
+                            <td><span class="badge bg-warning">Премиум+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/hat</code></td>
+                            <td>Надеть блок на голову</td>
+                            <td><span class="badge bg-success">Старт+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/feed</code></td>
+                            <td>Восстановить сытость</td>
+                            <td><span class="badge bg-warning">Премиум+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/heal</code></td>
+                            <td>Восстановить здоровье</td>
+                            <td><span class="badge bg-warning">Премиум+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/workbench</code></td>
+                            <td>Открыть верстак</td>
+                            <td><span class="badge bg-success">Старт+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/enderchest</code></td>
+                            <td>Открыть эндерсундук</td>
+                            <td><span class="badge bg-warning">Премиум+</span></td>
+                        </tr>
+                        <tr>
+                            <td><code>/ptime</code></td>
+                            <td>Изменить личное время</td>
+                            <td><span class="badge bg-warning">Премиум+</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правила чата -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">💬 Правила чата</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>✅ Разрешено:</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Общение на русском языке</li>
+                        <li class="list-group-item">Торговля в торговом чате</li>
+                        <li class="list-group-item">Вопросы по геймплею</li>
+                        <li class="list-group-item">Обсуждение игровых тем</li>
+                        <li class="list-group-item">Взаимопомощь игроков</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>❌ Запрещено:</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item list-group-item-danger">Спам и флуд</li>
+                        <li class="list-group-item list-group-item-danger">Оскорбления</li>
+                        <li class="list-group-item list-group-item-danger">Реклама других серверов</li>
+                        <li class="list-group-item list-group-item-danger">Политические обсуждения</li>
+                        <li class="list-group-item list-group-item-danger">КАПС (заглавные буквы)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mt-3">
+                <strong>💡 Подсказка:</strong> Используйте <code>/w [ник]</code> для личных сообщений и <code>/r</code> для быстрого ответа.
+            </div>
+        </div>
+    </div>
+
+    <!-- Типы чатов -->
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">📢 Типы чатов</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5>🌍 Глобальный</h5>
+                            <p>Виден всем игрокам на сервере</p>
+                            <code>!сообщение</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5>🏪 Торговый</h5>
+                            <p>Для покупки/продажи предметов</p>
+                            <code>#сообщение</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h5>📍 Локальный</h5>
+                            <p>Виден игрокам рядом с вами</p>
+                            <code>просто пишите</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-header bg-dark text-white">
+        <h3 class="mb-0">📖 Словарь терминов</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                @foreach (var term in new[] {
+                                new { Term = "Администрация", Definition = "лица, ответственные за управление сервером, соблюдение правил, модерацию игрового процесса, чата и техническую поддержку." },
+                                new { Term = "Мут", Definition = "временная блокировка чата игрока, лишающая возможности отправлять сообщения другим игрокам." },
+                                new { Term = "Бан", Definition = "временная или постоянная блокировка доступа к серверу для игрока, нарушившего правила." },
+                                new { Term = "Бан по IP", Definition = "блокировка доступа к серверу для всех аккаунтов, подключённых с одного IP-адреса." },
+                                new { Term = "Гриферство", Definition = "умышленное вредительство другим игрокам, их постройкам, ресурсам или игровому процессу." },
+                                new { Term = "Спам", Definition = "многократная отправка одинаковых или похожих сообщений в чат, засоляющая его." },
+                                new { Term = "Флуд", Definition = "чрезмерно частые сообщения в чате, создающие помехи другим игрокам." },
+                                new { Term = "Чит", Definition = "сторонние программы, модификации или лаунчеры, дающие преимущество в игре, недоступное другим игрокам." },
+                                new { Term = "Лаг-машина", Definition = "конструкция или механизм, создающий чрезмерную нагрузку на сервер, нарушающий его работоспособность." },
+                                new { Term = "Раздача", Definition = "передача ресурсов, предметов или территорий игрокам без получения адекватной компенсации." },
+                                new { Term = "Клиент игры", Definition = "программное обеспечение, используемое игроками для подключения к серверу." },
+                                new { Term = "Вайп (Wipe)", Definition = "полный сброс игрового мира, включая постройки, ресурсы и прогресс игроков, для обновления карты или улучшения производительности сервера." },
+                                new { Term = "ПВП (PvP)", Definition = "игровой режим, где игроки могут сражаться друг с другом." },
+                                new { Term = "ПВЕ (PvE)", Definition = "игровой режим, сосредоточенный на взаимодействии с игровыми элементами (например, мобами), а не на боях между игроками." },
+                                new { Term = "Сущности", Definition = "объекты, создаваемые в игре, такие как животные, монстры, стойки для брони, лодки и вагонетки." }
+                                })
+                {
+                    <div class="term-item mb-3">
+                        <strong class="text-primary">@term.Term</strong>
+                        <p class="mb-1">– @term.Definition</p>
+                    </div>
+                }
+            </div>
+            <div class="col-md-6">
+                @foreach (var term in new[] {
+                                new { Term = "Ферма", Definition = "автоматизированная игровая конструкция, созданная для получения ресурсов." },
+                                new { Term = "Ивент", Definition = "игровое событие или мероприятие, организованное администрацией для игроков." },
+                                new { Term = "Спавн", Definition = "стартовая зона или основная игровая локация, где появляются игроки." },
+                                new { Term = "Прогрузка чанков", Definition = "процесс загрузки игровых зон, необходимых для работы механизмов или появления сущностей." },
+                                new { Term = "Привилегии", Definition = "дополнительные возможности или функции, доступные игрокам, обычно за донат." },
+                                new { Term = "Чанк", Definition = "базовая единица игрового пространства размером 16×16 блоков, используемая для оптимизации обработки мира." },
+                                new { Term = "Наказание", Definition = "мера, применяемая администрацией к игроку за нарушение правил (мут, бан, предупреждение и т. д.)." },
+                                new { Term = "Аккаунт", Definition = "учётная запись игрока на сервере, включающая его никнейм, пароль и данные игрового процесса." },
+                                new { Term = "TPS (Ticks Per Second)", Definition = "показатель производительности сервера, отражающий количество игровых тиков в секунду. Максимальное значение – 20 TPS." },
+                                new { Term = "FPS (Frames Per Second)", Definition = "показатель производительности клиента игры, отражающий количество кадров в секунду." },
+                                new { Term = "ТАБ (TAB)", Definition = "игровое меню, вызываемое клавишей Tab, где отображаются список игроков, информация о пинге и часто дополнительные данные." },
+                                new { Term = "АР (алмазная руда)", Definition = "редкий игровой ресурс, который используется как внутренняя игровая валюта для обмена и торговли." },
+                                new { Term = "АФК (AFK)", Definition = "состояние игрока, когда он временно отсутствует за компьютером, но его персонаж остаётся в игре." },
+                                new { Term = "Тикеты", Definition = "внутриигровая система заявок, используемая для обращения к администрации." },
+                                new { Term = "Тик (Tick)", Definition = "базовая единица времени в Minecraft, равная 1/20 секунды." },
+                                new { Term = "Оффтоп", Definition = "сообщение или обсуждение, отклоняющееся от основной темы." },
+                                new { Term = "КАПС", Definition = "написание текста заглавными буквами (например, «ПРИВЕТ»)." }
+                                })
+                {
+                    <div class="term-item mb-3">
+                        <strong class="text-primary">@term.Term</strong>
+                        <p class="mb-1">– @term.Definition</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<style>
+    .term-item {
+        border-left: 3px solid var(--primary-color);
+        padding-left: 1rem;
+    }
+
+        .term-item strong {
+            font-size: 1rem;
+        }
+
+        .term-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+</style>

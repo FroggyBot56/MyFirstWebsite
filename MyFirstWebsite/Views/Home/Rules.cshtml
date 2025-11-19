@@ -1,0 +1,298 @@
+﻿@{
+    ViewData["Title"] = "Правила сервера";
+}
+
+<div class="content-header">
+    <h1>📜 Правила сервера Bitrix</h1>
+    <p class="lead">Обновлено: @DateTime.Now.ToString("dd.MM.yyyy")</p>
+</div>
+
+<div class="content-body">
+    <!-- Важное предупреждение -->
+    <div class="alert alert-danger">
+        <h4>⚠️ Внимание!</h4>
+        <p><strong>Незнание правил не освобождает от ответственности!</strong></p>
+        <p>Правила Майнкрафт сервера распространяются и на Дискорд в том числе.</p>
+    </div>
+
+    <!-- Общие положения -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">📋 Общие положения</h3>
+        </div>
+        <div class="card-body">
+            <div class="rule-item">
+                <h5>0.1. Согласие с правилами</h5>
+                <p>Создавая аккаунт на сервере <a href="https://discord.gg/HyzEfnQr" target="_blank">https://discord.gg/HyzEfnQr</a>, вы автоматически подтверждаете своё полное согласие с данным сводом правил.</p>
+            </div>
+
+            <div class="rule-item">
+                <h5>0.2. Донат и привилегии</h5>
+                <p>Каждый игрок имеет право внести добровольное пожертвование и получить привилегию, функционал которой зависит от суммы пожертвования.</p>
+            </div>
+
+            <div class="rule-item">
+                <h5>0.3. Оплата</h5>
+                <p>Оплата принимается исключительно через тикеты. Любые другие ресурсы или лица не могут гарантировать безопасность и честность сделки.</p>
+            </div>
+
+            <div class="rule-item">
+                <h5>0.4. Возврат средств</h5>
+                <p>Игрок соглашается с тем, что внесённые средства возврату не подлежат. Пожертвование осуществляется на добровольной основе. Например, в случае бана за нарушение правил привилегии не сохраняются и возврат средств не производится.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Раздел 1: Общие положения -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h3 class="mb-0">▌ 1. Общие положения</h3>
+        </div>
+        <div class="card-body">
+            @foreach (var rule in new[] {
+                        new { Num = "1.1", Title = "Права администрации", Text = "Администрация сервера имеет право определять тип и срок наказания на своё усмотрение, исходя из здравого смысла и текущих правил.", Punishment = "" },
+                        new { Num = "1.2", Title = "Незнание правил", Text = "Незнание правил не освобождает игрока от ответственности за их нарушение.", Punishment = "" },
+                        new { Num = "1.3", Title = "Приоритет решений", Text = "Вынесенное администрацией решение имеет приоритет над данными правилами и может дополнять их в случае необходимости.", Punishment = "" },
+                        new { Num = "1.4", Title = "Отсроченные наказания", Text = "Администрация вправе выдать наказание за нарушение правил, даже если оно было совершено давно, например, полгода назад.", Punishment = "" },
+                        new { Num = "1.5", Title = "Проверка компьютера", Text = "Создавая аккаунт на сервере, вы даёте согласие на проверку вашего компьютера на наличие запрещённых модов.", Punishment = "" },
+                        new { Num = "1.6", Title = "Провокации", Text = "Запрещена провокация игроков и администрации на нарушение правил.", Punishment = "Мут от 30 минут" },
+                        new { Num = "1.7", Title = "Политика", Text = "Любые действия, связанные с политикой, запрещены.", Punishment = "От бана на 30 дней до бана по IP навсегда" },
+                        new { Num = "1.8", Title = "Экстремизм", Text = "Запрещены любые формы пропаганды нацизма, экстремизма и запрещённых символов.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "1.9", Title = "Психологическое давление", Text = "Запрещено психологическое давление на администрацию или других игроков.", Punishment = "Мут от 10 минут, вплоть до бана" },
+                        new { Num = "1.10", Title = "Мошенничество", Text = "Любые виды мошенничества или злоупотребления доверием строго запрещены.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "1.11", Title = "Рецидивы", Text = "Повторные нарушения (рецидивы) наказываются гораздо строже, чем первичные.", Punishment = "Вплоть до бана по IP навсегда" },
+                        new { Num = "1.12", Title = "Реальная торговля", Text = "Запрещено покупать или продавать игровые предметы, аккаунты за реальные деньги.", Punishment = "Бан по IP навсегда" }
+                        })
+            {
+                <div class="rule-item border-bottom pb-3 mb-3">
+                    <h5>@rule.Num. @rule.Title</h5>
+                    <p>@rule.Text</p>
+                    @if (!string.IsNullOrEmpty(rule.Punishment))
+                    {
+                        <div class="alert alert-warning py-1 px-2 d-inline-block">
+                            <strong>Наказание:</strong> @rule.Punishment
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Раздел 2: Правила чата -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">▌ 2. Правила чата</h3>
+        </div>
+        <div class="card-body">
+            @foreach (var rule in new[] {
+                        new { Num = "2.1", Title = "Спам и флуд", Text = "Запрещены спам, флуд и чрезмерно употребленное мат, включая завуалированный.", Punishment = "Мут от 10 минут" },
+                        new { Num = "2.2", Title = "Оскорбления", Text = "Запрещены оскорбления, унижения, а также клевета в адрес других игроков.", Punishment = "Мут от 10 минут, вплоть до бана по IP" },
+                        new { Num = "2.3", Title = "Политические дебаты", Text = "Политические и религиозные дебаты запрещены в чатах.", Punishment = "Мут от 10 минут, вплоть до бана по IP" },
+                        new { Num = "2.4", Title = "Реклама", Text = "Запрещена реклама сторонних ресурсов в любом виде.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "2.5", Title = "Конфликты", Text = "Запрещается разжигание конфликтов и вовлечение других игроков.", Punishment = "Мут от 10 минут, вплоть до бана по IP" },
+                        new { Num = "2.6", Title = "Иностранные языки", Text = "Запрещены сообщения на иностранных языках. Официальный язык - русский.", Punishment = "Мут на 10 минут, вплоть до бана" },
+                        new { Num = "2.7", Title = "Просьбы к администрации", Text = "Запрещено просить администрацию о помощи без указания причины.", Punishment = "Предупреждение или мут" },
+                        new { Num = "2.8", Title = "Оффтоп", Text = "Запрещён Оффтоп в основном чате.", Punishment = "Мут от 20 минут, вплоть до бана" },
+                        new { Num = "2.9", Title = "Критика сервера", Text = "Запрещены оскорбления сервера и неаргументированная критика.", Punishment = "Мут от 30 минут, вплоть до бана" },
+                        new { Num = "2.10", Title = "КАПС", Text = "Запрещён КАПС в глобальный и торговый чаты.", Punishment = "Мут от 10 минут, вплоть до бана" },
+                        new { Num = "2.11", Title = "Ложная информация", Text = "Запрещено распространение слухов или ложной информации.", Punishment = "Мут от 20 минут, вплоть до бана" }
+                        })
+            {
+                <div class="rule-item border-bottom pb-3 mb-3">
+                    <h5>@rule.Num. @rule.Title</h5>
+                    <p>@rule.Text</p>
+                    @if (!string.IsNullOrEmpty(rule.Punishment))
+                    {
+                        <div class="alert alert-warning py-1 px-2 d-inline-block">
+                            <strong>Наказание:</strong> @rule.Punishment
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Раздел 3: Игровой процесс -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">▌ 3. Игровой процесс</h3>
+        </div>
+        <div class="card-body">
+            @foreach (var rule in new[] {
+                        new { Num = "3.1", Title = "Гриферство", Text = "Запрещено портить чужие постройки, красть ресурсы в любом количестве.", Punishment = "Вплоть до бана по IP" },
+                        new { Num = "3.2", Title = "Территория спавна", Text = "Запрещено строить базы в радиусе 500 блоков от спавна.", Punishment = "Снос постройки без восстановления" },
+                        new { Num = "3.3", Title = "Дистанция между базами", Text = "Минимальное расстояние между базами игроков - 100 блоков.", Punishment = "В зависимости от ситуации" },
+                        new { Num = "3.4", Title = "Помехи игровому процессу", Text = "Запрещено создавать умышленные помехи в игровом процессе других игроков.", Punishment = "От бана на 1 час до бана по IP" },
+                        new { Num = "3.5", Title = "Порча карты", Text = "Запрещена порча карты сервера (лавакасты, случайные блоки, столбы и т.д.).", Punishment = "Бан от 1 дня" },
+                        new { Num = "3.6", Title = "Лимит сущностей", Text = "Ограничение на размещение сущностей: 15 жителей, 30 животных, 20 сущностей на чанк.", Punishment = "От предупреждения до бана по IP" },
+                        new { Num = "3.19", Title = "Использование багов", Text = "Запрещено намеренно скрывать или использовать баги для получения преимущества.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "3.20", Title = "Сид мира", Text = "Запрещено использовать/распространять сид мира в любом виде.", Punishment = "Бан по IP навсегда" }
+                        })
+            {
+                <div class="rule-item border-bottom pb-3 mb-3">
+                    <h5>@rule.Num. @rule.Title</h5>
+                    <p>@rule.Text</p>
+                    @if (!string.IsNullOrEmpty(rule.Punishment))
+                    {
+                        <div class="alert alert-warning py-1 px-2 d-inline-block">
+                            <strong>Наказание:</strong> @rule.Punishment
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Раздел 5: Запрещенные модификации -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">▌ 5. Запрещенные модификации</h3>
+        </div>
+        <div class="card-body">
+            <div class="rule-item">
+                <h5>5.1. Общий запрет</h5>
+                <p>Запрещено использование и хранение каких-либо модификаций клиента игры, позволяющих получить преимущество в игре над другими игроками.</p>
+                <div class="alert alert-danger">
+                    <strong>Наказание:</strong> Бан от недели до бана по IP навсегда
+                </div>
+            </div>
+
+            <h5 class="mt-4">📋 Примеры запрещенных модификаций:</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-danger">X-Ray и аналоги</li>
+                        <li class="list-group-item list-group-item-danger">Любые кликеры</li>
+                        <li class="list-group-item list-group-item-danger">Torohealth, Damage Indicators</li>
+                        <li class="list-group-item list-group-item-danger">BetterPvP, FreeCam</li>
+                        <li class="list-group-item list-group-item-danger">AutoAttack, Elytra Swap</li>
+                        <li class="list-group-item list-group-item-danger">InventoryProfilesNext</li>
+                        <li class="list-group-item list-group-item-danger">DiamondGen, BedrockMiner</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-danger">Baritone, Wurst, Inertia</li>
+                        <li class="list-group-item list-group-item-danger">Impact, Aristois</li>
+                        <li class="list-group-item list-group-item-danger">ChestStealer, ChestESP</li>
+                        <li class="list-group-item list-group-item-danger">AutoFish, TrajectoryFabric</li>
+                        <li class="list-group-item list-group-item-danger">FastBreak, FastMove</li>
+                        <li class="list-group-item list-group-item-danger">SeedCracker, MobHealthBar</li>
+                        <li class="list-group-item list-group-item-danger">Все аналогичные моды</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Раздел 6: Аккаунт и персональные данные -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">▌ 6. Аккаунт и персональные данные</h3>
+        </div>
+        <div class="card-body">
+            @foreach (var rule in new[] {
+                        new { Num = "6.1", Title = "Твинк-аккаунты", Text = "Запрещено умышленное создание и использование твинк-аккаунтов.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "6.2", Title = "Личная информация", Text = "Запрещено разглашение чьей-либо личной информации.", Punishment = "Мут от 1 дня или бан по IP" },
+                        new { Num = "6.3", Title = "Угрозы", Text = "Запрещены угрозы раскрытия личной информации.", Punishment = "Бан на 1 день, при повторе - бан по IP" },
+                        new { Num = "6.5", Title = "Взлом аккаунтов", Text = "Запрещены взлом, попытка взлома или угрозы взлома чужого аккаунта.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "6.6", Title = "Продажа аккаунтов", Text = "Запрещена продажа аккаунтов.", Punishment = "Бан по IP навсегда" },
+                        new { Num = "6.8", Title = "Никнеймы", Text = "Запрещено использование мата, оскорблений в никах.", Punishment = "Бан навсегда" },
+                        new { Num = "6.10", Title = "Скины", Text = "Запрещены скины неприличного характера, невидимые, с запрещёнными символами.", Punishment = "Бан от 3 дней" },
+                        new { Num = "6.12", Title = "Обязательные моды", Text = "Игрок обязан играть с модами PlasmoVoice и EmoteCraft на Fabric.", Punishment = "Предупреждение, далее кик или бан до 20 минут" }
+                        })
+            {
+                <div class="rule-item border-bottom pb-3 mb-3">
+                    <h5>@rule.Num. @rule.Title</h5>
+                    <p>@rule.Text</p>
+                    @if (!string.IsNullOrEmpty(rule.Punishment))
+                    {
+                        <div class="alert alert-warning py-1 px-2 d-inline-block">
+                            <strong>Наказание:</strong> @rule.Punishment
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .rule-item {
+        margin-bottom: 1.5rem;
+    }
+
+        .rule-item h5 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .rule-item p {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+    .card-header h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .list-group-item-danger {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+    }
+</style>
+@section Scripts {
+    <script>
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Подсветка активного раздела при прокрутке
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.card[id]');
+            const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    /* Стиль для активной ссылки в меню */
+    .sidebar-nav a.active {
+        color: var(--primary-color) !important;
+        font-weight: 600;
+        background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    /* Дополнительный отступ для якорей */
+    .card[id] {
+        scroll-margin-top: 20px;
+    }
+</style>

@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Bitrix</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="sidebar-brand">Bitrix</a>
+                <div class="sidebar-subtitle">Minecraft Server</div>
+            </div>
+            <meta charset="utf-8" />
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <h3>ИНФОРМАЦИЯ BITRIX</h3>
+                    <ul class="sidebar-nav">
+                        <li>
+                            <a href="/Home/Rules">✦ Правила</a>
+                            <ul>
+                                <li><a href="/Home/Rules#general">▌ 1. Общие положения</a></li>
+                                <li><a href="/Home/Rules#chat">▌ 2. Правила чата</a></li>
+                                <li><a href="/Home/Rules#gameplay">▌ 3. Игровой процесс</a></li>
+                                <li><a href="/Home/Rules#mods">▌ 5. Запрещенные моды</a></li>
+                                <li><a href="/Home/Rules#accounts">▌ 6. Аккаунты и данные</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/Home/Commands">⌨️ Команды и чат</a></li>
+                        
+                        <li><a href="/Home/Features">✦ Фишки сервера</a></li>
+                        <li><a href="/Home/History">✦ История сервера</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>ВОЗМОЖНОСТИ</h3>
+                    <ul class="sidebar-nav">
+                        
+                        <li><a href="/Home/Mods">✦ Модификации</a></li>
+                    </ul>
+                </div>
+
+            <div class="footer">
+                <div>Powered by Bitrix</div>
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

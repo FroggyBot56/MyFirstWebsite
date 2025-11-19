@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Модификации";
+}
+
+<div class="content-header">
+    <h1>🔧 Модификации</h1>
+    <p class="lead">Клиентские моды и сборки для комфортной игры</p>
+</div>
+
+<div class="content-body">
+    <!-- Картинка -->
+    <div class="text-center mb-5">
+        <img src="https://via.placeholder.com/800x400/3b82f6/ffffff?text=Bitrix+Modpack"
+             alt="Сборка модов Bitrix"
+             class="img-fluid rounded shadow"
+             style="max-height: 300px;">
+        <p class="text-muted mt-2">Обложка сборки модов Bitrix</p>
+    </div>
+
+    <!-- Наша сборка модов -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🎮 Наша сборка модов</h3>
+        </div>
+        <div class="card-body">
+            <!-- Для TLauhher -->
+            <div class="mb-4">
+                <h5>📥 <strong>Те у кого TLauhher:</strong></h5>
+                <div class="d-flex align-items-center mt-2">
+                    <input type="checkbox" class="form-check-input me-2" disabled>
+                    <a href="https://disk.yandex.ru/d/IG2ivmAfQKRRxQ" target="_blank" class="text-decoration-none">
+                        https://disk.yandex.ru/d/IG2ivmAfQKRRxQ
+                    </a>
+                    <button class="btn btn-sm btn-outline-primary ms-2" onclick="copyToClipboard('https://disk.yandex.ru/d/IG2ivmAfQKRRxQ')">
+                        ✎
+                    </button>
+                </div>
+            </div>
+
+            <!-- Для Modrinth -->
+            <div class="mb-4">
+                <h5>✅ <strong>Те у кого Modrinth (официальный):</strong></h5>
+                <div class="d-flex align-items-center mt-2">
+                    <input type="checkbox" class="form-check-input me-2" disabled>
+                    <a href="https://disk.yandex.ru/d/5HoCYV2IQOctZg" target="_blank" class="text-decoration-none">
+                        https://disk.yandex.ru/d/5HoCYV2IQOctZg
+                    </a>
+                    <button class="btn btn-sm btn-outline-primary ms-2" onclick="copyToClipboard('https://disk.yandex.ru/d/5HoCYV2IQOctZg')">
+                        ✎
+                    </button>
+                </div>
+            </div>
+
+            <!-- Важное примечание -->
+            <div class="alert alert-warning mt-4">
+                <strong>⚠️ Важно:</strong> Если у вас не работает сборка в TLauhher и выдает ошибку, то удалите мод "tlskincape"
+            </div>
+        </div>
+    </div>
+
+    <!-- Основные плагины сервера -->
+    <h3 class="mt-5">⚙️ Основные плагины сервера</h3>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Основные плагины</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>CoreProtect</strong> - Проверка предметов</li>
+                        <li><strong>SkinReestor</strong> - Открытый реестор скинов</li>
+                        <li><strong>Simple Voice Chat</strong> - Войс чат</li>
+                        <li><strong>AuthMe</strong> - Плагин на аутентификацию</li>
+                        <li><strong>Voice Messangens</strong> - Голосовые сообщения в чате</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    <!-- Рекомендации -->
+    <div class="alert alert-info mt-4">
+        <strong>💡 Для клиента рекомендуем:</strong> OptiFine для лучшей производительности и shaders для красивой графики.
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                // Показываем уведомление
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ Скопировано!';
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-success');
+
+                // Возвращаем исходный текст через 2 секунды
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-outline-primary');
+                }, 2000);
+            }).catch(function(err) {
+                // Fallback для старых браузеров
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ Скопировано!';
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+}
